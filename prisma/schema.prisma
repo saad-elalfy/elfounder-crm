@@ -1,0 +1,135 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  PROPOSAL_SENT
+  WON
+  LOST
+  ON_HOLD
+}
+
+enum DealStage {
+  NEW
+  CONTACTED
+  QUALIFIED
+  PROPOSAL_SENT
+  NEGOTIATION
+  WON
+  LOST
+  ON_HOLD
+}
+
+enum TaskStatus {
+  TODO
+  DOING
+  DONE
+  BLOCKED
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum ClientStatus {
+  ACTIVE
+  COMPLETED
+  ON_HOLD
+}
+
+enum PaymentMethod {
+  CASH
+  BANK_TRANSFER
+  CARD
+  INSTAPAY
+  OTHER
+}
+
+model Lead {
+  id              String     @id @default(uuid())
+  created_at      DateTime   @default(now())
+  name            String
+  phone           String?
+  email           String?
+  service_interest String?
+  source          String?
+  status          LeadStatus @default(NEW)
+  follow_up_date  DateTime?
+  notes           String?
+
+  @@map("leads")
+}
+
+model Deal {
+  id              String    @id @default(uuid())
+  created_at      DateTime  @default(now())
+  lead_id         String?
+  client_name     String
+  service_type    String?
+  stage           DealStage @default(NEW)
+  deal_value      Decimal?  @db.Decimal(12, 2)
+  probability     Decimal   @db.Decimal(4, 3)
+  expected_close  DateTime?
+  notes           String?
+
+  @@map("deals")
+}
+
+model Client {
+  id              String       @id @default(uuid())
+  created_at      DateTime     @default(now())
+  name            String
+  service_type    String?
+  contract_value  Decimal?     @db.Decimal(12, 2)
+  start_date      DateTime?
+  status          ClientStatus @default(ACTIVE)
+  notes           String?
+
+  invoices        Invoice[]
+
+  @@map("clients")
+}
+
+model Task {
+  id           String       @id @default(uuid())
+  created_at   DateTime     @default(now())
+  related_type String?
+  related_id   String?
+  title        String
+  due_date     DateTime?
+  status       TaskStatus   @default(TODO)
+  priority     TaskPriority @default(MEDIUM)
+  notes        String?
+
+  @@map("tasks")
+}
+
+model Invoice {
+  id             String        @id @default(uuid())
+  created_at     DateTime      @default(now())
+  client_id      String?
+  client_name    String
+  total_amount   Decimal       @db.Decimal(12, 2)
+  paid_amount    Decimal       @default(0) @db.Decimal(12, 2)
+  remaining      Decimal       @db.Decimal(12, 2)
+  due_date       DateTime?
+  payment_method PaymentMethod?
+  notes          String?
+
+  client         Client?       @relation(fields: [client_id], references: [id], onDelete: SetNull)
+
+  @@map("invoices")
+}
