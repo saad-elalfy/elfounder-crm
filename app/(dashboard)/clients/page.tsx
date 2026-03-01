@@ -1,10 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import {
-  CLIENT_STATUS_LABELS,
-  STATUS_COLORS,
-  formatCurrency,
-  formatDate,
-} from "@/lib/utils";
+import { CLIENT_STATUS_LABELS, STATUS_COLORS } from "@/lib/utils";
 import { ClientsClient } from "./clients-client";
 
 export default async function ClientsPage() {
@@ -27,8 +22,6 @@ export default async function ClientsPage() {
         }))}
         statusLabels={CLIENT_STATUS_LABELS}
         statusColors={STATUS_COLORS}
-        formatCurrency={formatCurrency}
-        formatDate={formatDate}
       />
     </div>
   );

@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { Modal } from "@/components/modal";
 import { Badge } from "@/components/badge";
 import { createTask, updateTask, deleteTask } from "@/app/actions/tasks";
+import { formatDate } from "@/lib/utils";
 import type { TaskStatus, TaskPriority } from "@prisma/client";
 
 const TASK_STATUSES: TaskStatus[] = ["TODO", "DOING", "DONE", "BLOCKED"];
@@ -28,7 +29,6 @@ interface Props {
   statusLabels: Record<string, string>;
   priorityLabels: Record<string, string>;
   statusColors: Record<string, string>;
-  formatDate: (d: string | null | undefined) => string;
 }
 
 function TaskForm({
@@ -103,7 +103,7 @@ function TaskForm({
   );
 }
 
-export function TasksClient({ tasks: initialTasks, statusLabels, priorityLabels, formatDate }: Props) {
+export function TasksClient({ tasks: initialTasks, statusLabels, priorityLabels }: Props) {
   const [tasks, setTasks] = useState(initialTasks);
   const [modal, setModal] = useState<"create" | "edit" | "delete" | null>(null);
   const [selected, setSelected] = useState<SerializedTask | null>(null);

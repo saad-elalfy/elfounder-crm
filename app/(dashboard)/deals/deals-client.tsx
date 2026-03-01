@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { Modal } from "@/components/modal";
 import { Badge } from "@/components/badge";
 import { createDeal, updateDeal, deleteDeal } from "@/app/actions/deals";
+import { formatDate, formatCurrency, formatPercent } from "@/lib/utils";
 import type { DealStage } from "@prisma/client";
 
 const DEAL_STAGES: DealStage[] = [
@@ -34,9 +35,6 @@ interface Props {
   deals: SerializedDeal[];
   stageLabels: Record<string, string>;
   statusColors: Record<string, string>;
-  formatCurrency: (v: number | null | undefined) => string;
-  formatDate: (d: string | null | undefined) => string;
-  formatPercent: (v: number) => string;
 }
 
 function DealForm({
@@ -172,9 +170,6 @@ function DealForm({
 export function DealsClient({
   deals: initialDeals,
   stageLabels,
-  formatCurrency,
-  formatDate,
-  formatPercent,
 }: Props) {
   const [deals, setDeals] = useState(initialDeals);
   const [modal, setModal] = useState<"create" | "edit" | "delete" | null>(null);

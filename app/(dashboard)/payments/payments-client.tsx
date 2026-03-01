@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { Modal } from "@/components/modal";
 import { Badge } from "@/components/badge";
 import { createInvoice, updateInvoice, deleteInvoice } from "@/app/actions/invoices";
+import { formatDate, formatCurrency } from "@/lib/utils";
 import type { PaymentMethod } from "@prisma/client";
 
 const PAYMENT_METHODS: PaymentMethod[] = ["CASH", "BANK_TRANSFER", "CARD", "INSTAPAY", "OTHER"];
@@ -27,8 +28,6 @@ interface Props {
   clients: { id: string; name: string }[];
   methodLabels: Record<string, string>;
   statusColors: Record<string, string>;
-  formatCurrency: (v: number | null | undefined) => string;
-  formatDate: (d: string | null | undefined) => string;
 }
 
 function InvoiceForm({
@@ -108,7 +107,7 @@ function InvoiceForm({
   );
 }
 
-export function PaymentsClient({ invoices: initialInvoices, clients, methodLabels, formatCurrency, formatDate }: Props) {
+export function PaymentsClient({ invoices: initialInvoices, clients, methodLabels }: Props) {
   const [invoices, setInvoices] = useState(initialInvoices);
   const [modal, setModal] = useState<"create" | "edit" | "delete" | null>(null);
   const [selected, setSelected] = useState<SerializedInvoice | null>(null);

@@ -3,7 +3,6 @@ import {
   TASK_STATUS_LABELS,
   TASK_PRIORITY_LABELS,
   STATUS_COLORS,
-  formatDate,
   isTaskOverdue,
 } from "@/lib/utils";
 import { TasksClient } from "./tasks-client";
@@ -29,7 +28,6 @@ export default async function TasksPage() {
         statusLabels={TASK_STATUS_LABELS}
         priorityLabels={TASK_PRIORITY_LABELS}
         statusColors={STATUS_COLORS}
-        formatDate={formatDate}
       />
     </div>
   );

@@ -1,9 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import {
-  LEAD_STATUS_LABELS,
-  STATUS_COLORS,
-  formatDate,
-} from "@/lib/utils";
+import { LEAD_STATUS_LABELS, STATUS_COLORS } from "@/lib/utils";
 import { LeadsClient } from "./leads-client";
 
 export default async function LeadsPage() {
@@ -27,7 +23,6 @@ export default async function LeadsPage() {
         }))}
         statusLabels={LEAD_STATUS_LABELS}
         statusColors={STATUS_COLORS}
-        formatDate={formatDate}
       />
     </div>
   );

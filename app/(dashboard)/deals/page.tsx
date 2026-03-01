@@ -1,11 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import {
-  DEAL_STAGE_LABELS,
-  STATUS_COLORS,
-  formatCurrency,
-  formatDate,
-  formatPercent,
-} from "@/lib/utils";
+import { DEAL_STAGE_LABELS, STATUS_COLORS } from "@/lib/utils";
 import { DealsClient } from "./deals-client";
 
 export default async function DealsPage() {
@@ -31,9 +25,6 @@ export default async function DealsPage() {
         }))}
         stageLabels={DEAL_STAGE_LABELS}
         statusColors={STATUS_COLORS}
-        formatCurrency={formatCurrency}
-        formatDate={formatDate}
-        formatPercent={formatPercent}
       />
     </div>
   );

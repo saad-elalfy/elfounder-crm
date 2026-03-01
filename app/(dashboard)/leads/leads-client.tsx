@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { Modal } from "@/components/modal";
 import { Badge } from "@/components/badge";
 import { createLead, updateLead, deleteLead } from "@/app/actions/leads";
+import { formatDate } from "@/lib/utils";
 import type { Lead, LeadStatus } from "@prisma/client";
 
 const LEAD_STATUSES: LeadStatus[] = [
@@ -25,7 +26,6 @@ interface Props {
   leads: SerializedLead[];
   statusLabels: Record<string, string>;
   statusColors: Record<string, string>;
-  formatDate: (d: string | null | undefined) => string;
 }
 
 function LeadForm({
@@ -176,7 +176,6 @@ function LeadForm({
 export function LeadsClient({
   leads: initialLeads,
   statusLabels,
-  formatDate,
 }: Props) {
   const [leads, setLeads] = useState(initialLeads);
   const [modal, setModal] = useState<"create" | "edit" | "delete" | null>(null);

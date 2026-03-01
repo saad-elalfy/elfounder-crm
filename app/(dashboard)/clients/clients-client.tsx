@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { Modal } from "@/components/modal";
 import { Badge } from "@/components/badge";
 import { createClient, updateClient, deleteClient } from "@/app/actions/clients";
+import { formatDate, formatCurrency } from "@/lib/utils";
 import type { ClientStatus } from "@prisma/client";
 
 const CLIENT_STATUSES: ClientStatus[] = ["ACTIVE", "COMPLETED", "ON_HOLD"];
@@ -23,8 +24,6 @@ interface Props {
   clients: SerializedClient[];
   statusLabels: Record<string, string>;
   statusColors: Record<string, string>;
-  formatCurrency: (v: number | null | undefined) => string;
-  formatDate: (d: string | null | undefined) => string;
 }
 
 function ClientForm({
@@ -96,7 +95,7 @@ function ClientForm({
   );
 }
 
-export function ClientsClient({ clients: initialClients, statusLabels, formatCurrency, formatDate }: Props) {
+export function ClientsClient({ clients: initialClients, statusLabels }: Props) {
   const [clients, setClients] = useState(initialClients);
   const [modal, setModal] = useState<"create" | "edit" | "delete" | null>(null);
   const [selected, setSelected] = useState<SerializedClient | null>(null);

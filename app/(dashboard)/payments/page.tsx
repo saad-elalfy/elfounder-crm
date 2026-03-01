@@ -3,7 +3,6 @@ import {
   PAYMENT_METHOD_LABELS,
   STATUS_COLORS,
   formatCurrency,
-  formatDate,
   computePaymentStatus,
 } from "@/lib/utils";
 import { PaymentsClient } from "./payments-client";
@@ -55,8 +54,6 @@ export default async function PaymentsPage() {
         clients={clients}
         methodLabels={PAYMENT_METHOD_LABELS}
         statusColors={STATUS_COLORS}
-        formatCurrency={formatCurrency}
-        formatDate={formatDate}
       />
     </div>
   );
